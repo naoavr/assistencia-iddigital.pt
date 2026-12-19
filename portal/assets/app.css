@@ -121,7 +121,7 @@ code { font-size: 13px; background: rgba(255,255,255,.7); padding: 1px 6px; bord
 .marca-sinal::after { width: 6px; height: 6px; top: 12px; left: 12px; background: #fff; }
 
 .marca-texto { display: flex; flex-direction: column; line-height: 1.15; }
-.marca-nome { font-weight: 400; }
+.marca-nome { font-weight: 700; }
 .marca-nome strong { font-weight: 700; }
 .marca-texto .marca-nome { font-size: 16px; color: #fff; }
 .marca-texto > span:last-child { font-size: 13px; color: #94a5b5; }

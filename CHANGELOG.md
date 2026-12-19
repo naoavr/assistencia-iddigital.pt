@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4 — 2026-12-19
+
+- Marca: "iddigital.pt" todo a negrito, no portal, na página de entrada e na página pública.
+
 ## 1.2.3 — 2026-12-19
 
 - Marca em minúsculas, "iddigital" a negrito seguido de ".pt" (iddigital.pt), no portal, na página de entrada e na página pública.
