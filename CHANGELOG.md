@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 — 2026-12-19
+
+- Página de entrada: uma só imagem de fundo, ligada ao tema (equipamento de rede com cabos), sem pessoas.
+
 ## 1.2.1 — 2026-12-19
 
 - Página de entrada: imagens de fundo no lado esquerdo, em rotação suave (8 s), com uma camada escura que mantém o texto legível. Sem rotação para quem tem a redução de movimento ativa.

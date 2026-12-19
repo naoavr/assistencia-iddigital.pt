@@ -178,9 +178,9 @@ Deve devolver JSON (`[]` se ainda não houver PCs).
 
 ### Imagens da página de entrada (opcional)
 
-A página de entrada mostra, em rotação, as imagens de `assets/entrar/`. São fotografias do Unsplash, de uso livre (ver `assets/entrar/CREDITOS.txt`).
+A página de entrada mostra a imagem de `assets/entrar/`, uma fotografia do Unsplash de uso livre (ver `assets/entrar/CREDITOS.txt`).
 
-Para usar imagens tuas, põe-nas em `/var/www/tecnico/assets/entrar-local/` (jpg, png ou webp; cerca de 1600 px de largura). Se essa pasta tiver imagens, são usadas só essas. As atualizações nunca mexem nesta pasta.
+Para usar imagens tuas, põe-nas em `/var/www/tecnico/assets/entrar-local/` (jpg, png ou webp; cerca de 1600 px de largura). Se essa pasta tiver imagens, são usadas só essas; com mais do que uma, mudam a cada 8 segundos. As atualizações nunca mexem nesta pasta.
 
 ### 8. ⚠️ ALTERA: verificação diária de atualizações
 

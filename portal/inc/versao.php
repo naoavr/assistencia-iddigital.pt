@@ -5,4 +5,4 @@ if (!defined('APP')) {
     exit;
 }
 
-const VERSAO = '1.2.1';
+const VERSAO = '1.2.2';
