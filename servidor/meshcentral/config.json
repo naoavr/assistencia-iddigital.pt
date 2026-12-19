@@ -1,0 +1,36 @@
+{
+  "settings": {
+    "cert": "suporte.iddigital.pt",
+    "port": 4430,
+    "portBind": "127.0.0.1",
+    "aliasPort": 443,
+    "redirPort": 0,
+    "tlsOffload": "127.0.0.1",
+    "WANonly": true,
+    "selfUpdate": false,
+    "agentPong": 300
+  },
+  "domains": {
+    "": {
+      "title": "IDDigital",
+      "title2": "Suporte Remoto",
+      "newAccounts": false,
+      "certUrl": "https://suporte.iddigital.pt:443/",
+      "sessionRecording": {
+        "filepath": "/opt/meshcentral/meshcentral-recordings",
+        "index": true
+      },
+      "agentCustomization": {
+        "displayName": "IDDigital Suporte",
+        "description": "Assistência remota IDDigital",
+        "companyName": "IDDigital",
+        "serviceName": "IDDigitalSuporte",
+        "fileName": "iddigital-suporte"
+      },
+      "assistantCustomization": {
+        "title": "IDDigital Suporte",
+        "fileName": "iddigital-suporte"
+      }
+    }
+  }
+}

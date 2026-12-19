@@ -1,0 +1,11 @@
+# Credenciais e dados locais — nunca no repositório
+portal/inc/config.local.php
+portal/dados/
+
+# Executável do cliente (distribuído pela página pública, não pelo Git)
+*.exe
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
