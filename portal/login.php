@@ -39,15 +39,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 cabecalho('Entrar', '', false);
 ?>
-<section class="entrar">
-    <form method="post" class="cartao entrar-caixa">
+<div class="entrar">
+    <div class="entrar-marca">
+        <span class="marca-sinal" aria-hidden="true"></span>
+        <p><strong>IDDigital</strong> Suporte remoto</p>
+        <p class="entrar-texto">Portal do técnico: computadores ligados, sessões e histórico de assistência.</p>
+    </div>
+    <form method="post" class="entrar-form">
         <h1>Entrar</h1>
         <?= csrf_campo() ?>
-        <?php if ($erro): ?><p class="erro"><?= e($erro) ?></p><?php endif; ?>
+        <?php if ($erro): ?><p class="aviso aviso-erro" role="alert"><?= e($erro) ?></p><?php endif; ?>
         <label>Utilizador<input type="text" name="utilizador" autocomplete="username" required autofocus></label>
         <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-        <button type="submit" class="botao primario">Entrar</button>
+        <button type="submit" class="botao botao-primario botao-largo">Entrar</button>
     </form>
-</section>
+</div>
 <?php
 rodape();

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 — 2026-12-19
+
+- Novo design do portal do técnico: navegação lateral, tipografia Instrument Sans (alojada no próprio servidor), estados claros para computadores ligados e em sessão.
+- Sessões em curso em destaque, com cronómetro grande, notas e ações agrupadas.
+- Histórico com resumo de sessões e tempo total; filtros mais simples.
+- Clientes com formulário ao lado da lista e contactos agrupados.
+- Página de entrada redesenhada.
+- Página pública redesenhada: menu sobre o topo, exemplo do pedido de autorização que o cliente vê, passos e garantias de controlo.
+- Portal e página pública adaptados a telemóvel.
+
 ## 1.1.0 — 2026-12-19
 
 - Publicação no GitHub (naoavr/assistencia-iddigital.pt).

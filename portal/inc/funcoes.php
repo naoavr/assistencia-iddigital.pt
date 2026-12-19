@@ -85,8 +85,9 @@ function erro_pagina(string $msg, string $voltar = 'index.php'): never
 {
     http_response_code(400);
     cabecalho('Erro');
-    echo '<section class="cartao"><h1>Não foi possível concluir</h1><p class="erro">' . e($msg)
-        . '</p><p><a class="botao" href="' . e($voltar) . '">Voltar</a></p></section>';
+    echo '<header class="pagina-cab"><div><h1>Não foi possível concluir</h1></div></header>'
+        . '<div class="aviso aviso-erro" role="alert">' . e($msg) . '</div>'
+        . '<p><a class="botao" href="' . e($voltar) . '">Voltar</a></p>';
     rodape();
     exit;
 }

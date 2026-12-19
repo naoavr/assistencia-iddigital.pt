@@ -186,7 +186,7 @@ systemctl enable --now suporte-verificar.timer
 
 ### 9. Página pública
 
-Pelo ISPmanager, envia `pagina-publica/suporte/index.html` e o `iddigital-suporte.exe` do passo 6 para a pasta `suporte/` do site iddigital.pt. Os clientes passam a ter o endereço `https://iddigital.pt/suporte/`.
+Pelo ISPmanager, envia `pagina-publica/suporte/index.html`, a pasta `pagina-publica/suporte/fontes/` e o `iddigital-suporte.exe` do passo 6 para a pasta `suporte/` do site iddigital.pt. Os clientes passam a ter o endereço `https://iddigital.pt/suporte/`.
 
 ### 10. Teste de ponta a ponta
 

@@ -4,121 +4,312 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assistência remota · IDDigital</title>
-<meta name="description" content="Descarregue o IDDigital Suporte para receber assistência remota da IDDigital.">
+<meta name="description" content="Descarregue o IDDigital Suporte para receber assistência remota da IDDigital no seu computador Windows.">
+<link rel="preload" href="fontes/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-    * { box-sizing: border-box; }
+    @font-face {
+        font-family: "Instrument Sans";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400 700;
+        src: url("fontes/instrument-sans-latin-wght-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+        font-family: "Instrument Sans";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400 700;
+        src: url("fontes/instrument-sans-latin-ext-wght-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    :root {
+        --tinta: #15212c;
+        --tinta-2: #1f2e3b;
+        --fundo: #f3f5f7;
+        --linha: #dce2e8;
+        --texto: #15212c;
+        --suave: #5b6b7a;
+        --acao: #1e5bc6;
+        --acao-escura: #174aa3;
+        --ligado: #12875b;
+        --fonte: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        color: #1c2430;
-        background: #f3f5f8;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
+        font-family: var(--fonte);
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--texto);
+        background: var(--fundo);
+        -webkit-font-smoothing: antialiased;
     }
-    header {
-        background: linear-gradient(135deg, #0f1c2e 0%, #173a63 100%);
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--acao); }
+    :focus-visible { outline: 3px solid #8fb4f2; outline-offset: 3px; }
+
+    .faixa { width: 100%; padding-left: clamp(24px, 6vw, 96px); padding-right: clamp(24px, 6vw, 96px); }
+
+    /* Topo: menu sobre o hero */
+    .hero {
+        position: relative;
+        background: var(--tinta);
         color: #fff;
-        padding: 64px 48px;
+        overflow: hidden;
+    }
+    .menu {
+        position: absolute;
+        inset: 0 0 auto 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 48px;
-        flex-wrap: wrap;
+        height: 76px;
+        z-index: 2;
     }
-    header h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.15; }
-    header p { margin: 0; font-size: 18px; color: #c9d4e3; max-width: 680px; }
+    .marca { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+    .marca-sinal {
+        position: relative; width: 32px; height: 32px; flex: none;
+        border-radius: 8px; background: var(--acao);
+    }
+    .marca-sinal::before, .marca-sinal::after { content: ""; position: absolute; border-radius: 50%; }
+    .marca-sinal::before { inset: 8.5px; border: 2px solid #fff; }
+    .marca-sinal::after { width: 6px; height: 6px; top: 13px; left: 13px; background: #fff; }
+    .marca strong { font-size: 18px; font-weight: 650; }
+    .menu-ligacao { color: #c8d3dd; text-decoration: none; font-size: 15px; }
+    .menu-ligacao:hover { color: #fff; text-decoration: underline; }
+
+    .hero-corpo {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+        align-items: center;
+        gap: clamp(32px, 5vw, 80px);
+        padding-top: 150px;
+        padding-bottom: 96px;
+    }
+    .hero h1 {
+        font-size: clamp(38px, 4.6vw, 62px);
+        line-height: 1.05;
+        font-weight: 650;
+        letter-spacing: -.02em;
+        max-width: 14ch;
+    }
+    .hero-texto { margin-top: 22px; font-size: 19px; color: #c8d3dd; max-width: 46ch; }
+
     .descarregar {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 18px 32px;
-        border-radius: 10px;
-        background: #0a7cff;
+        gap: 12px;
+        margin-top: 36px;
+        padding: 17px 28px;
+        border-radius: 8px;
+        background: var(--acao);
         color: #fff;
-        font-size: 19px;
+        font-size: 18px;
         font-weight: 600;
         text-decoration: none;
-        white-space: nowrap;
     }
-    .descarregar:hover { background: #0062cc; }
-    .descarregar small { display: block; font-weight: 400; font-size: 13px; opacity: .85; }
-    main {
-        flex: 1;
-        width: 100%;
-        padding: 48px;
+    .descarregar:hover { background: var(--acao-escura); }
+    .descarregar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .descarregar-nota { margin-top: 14px; font-size: 15px; color: #94a5b5; }
+
+    /* O que o cliente vai ver: o pedido de autorização */
+    .pedido {
+        justify-self: end;
+        width: min(440px, 100%);
+        background: #fff;
+        color: var(--texto);
+        border-radius: 10px;
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55);
+        overflow: hidden;
+    }
+    .pedido-barra {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 10px 14px;
+        background: #eef1f4;
+        border-bottom: 1px solid var(--linha);
+        font-size: 13px; font-weight: 600; color: var(--suave);
+    }
+    .pedido-barra span { display: flex; align-items: center; gap: 8px; }
+    .pedido-barra .marca-sinal { width: 16px; height: 16px; border-radius: 4px; }
+    .pedido-barra .marca-sinal::before { inset: 4px; border-width: 1.5px; }
+    .pedido-barra .marca-sinal::after { width: 3px; height: 3px; top: 6.5px; left: 6.5px; }
+    .pedido-fechar { width: 10px; height: 10px; position: relative; }
+    .pedido-fechar::before, .pedido-fechar::after {
+        content: ""; position: absolute; left: 4px; top: -1px; width: 1.5px; height: 12px; background: #8695a3;
+    }
+    .pedido-fechar::before { transform: rotate(45deg); }
+    .pedido-fechar::after { transform: rotate(-45deg); }
+    .pedido-corpo { padding: 26px 26px 22px; }
+    .pedido-corpo h2 { font-size: 20px; font-weight: 650; line-height: 1.25; }
+    .pedido-corpo p { margin-top: 10px; font-size: 15px; color: var(--suave); }
+    .pedido-botoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+    .pedido-botoes span {
+        padding: 9px 18px; border-radius: 6px; font-size: 15px; font-weight: 600;
+        border: 1px solid #c3ccd5; color: var(--texto);
+    }
+    .pedido-botoes .aceitar { background: var(--ligado); border-color: var(--ligado); color: #fff; }
+    .pedido-legenda { margin-top: 14px; font-size: 14px; color: #94a5b5; text-align: right; justify-self: end; }
+    .pedido-coluna { display: grid; margin: 0; }
+
+    /* Passos */
+    .passos { padding-top: 80px; padding-bottom: 72px; }
+    .passos h2, .garantias h2 { font-size: 28px; font-weight: 650; letter-spacing: -.01em; }
+    .passos ol {
+        list-style: none;
+        margin: 40px 0 0;
+        padding: 0;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        align-items: stretch;
-        align-content: start;
+        gap: 40px;
+        counter-reset: passo;
     }
-    .passo {
-        background: #fff;
-        border: 1px solid #e2e7ee;
-        border-radius: 10px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+    .passos li {
+        position: relative;
+        padding-top: 64px;
+        counter-increment: passo;
     }
-    .passo .n {
-        width: 40px; height: 40px;
+    .passos li::before {
+        content: counter(passo);
+        position: absolute; top: 0; left: 0;
+        width: 44px; height: 44px;
+        display: grid; place-items: center;
         border-radius: 50%;
-        background: #e6f0ff;
-        color: #0062cc;
-        font-weight: 700;
-        display: flex; align-items: center; justify-content: center;
+        background: var(--tinta); color: #fff;
+        font-size: 18px; font-weight: 650;
     }
-    .passo h2 { margin: 0; font-size: 20px; }
-    .passo p { margin: 0; color: #5d6b7e; }
-    .nota {
-        grid-column: 1 / -1;
-        background: #fff8e6;
-        border: 1px solid #f0dca8;
-        border-radius: 10px;
-        padding: 18px 24px;
-        color: #6b4c00;
+    .passos li:not(:last-child)::after {
+        content: "";
+        position: absolute; top: 22px; left: 60px; right: -24px;
+        height: 2px; background: var(--linha);
     }
-    footer { padding: 20px 48px; color: #5d6b7e; font-size: 14px; text-align: center; }
-    @media (max-width: 900px) {
-        header { padding: 40px 24px; }
-        header h1 { font-size: 30px; }
-        main { grid-template-columns: 1fr; padding: 24px; }
+    .passos h3 { font-size: 20px; font-weight: 650; }
+    .passos p { margin-top: 8px; color: var(--suave); max-width: 36ch; }
+
+    /* Garantias */
+    .garantias {
+        padding-top: 64px;
+        padding-bottom: 72px;
+        background: #fff;
+        border-top: 1px solid var(--linha);
+        border-bottom: 1px solid var(--linha);
+    }
+    .garantias ul {
+        list-style: none;
+        margin: 32px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+    .garantias li { border-left: 3px solid var(--ligado); padding-left: 18px; }
+    .garantias strong { display: block; font-size: 18px; font-weight: 650; }
+    .garantias li p { margin-top: 6px; color: var(--suave); max-width: 38ch; }
+
+    .rodape {
+        display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        padding-top: 28px; padding-bottom: 28px;
+        font-size: 15px; color: var(--suave);
+    }
+
+    @media (max-width: 960px) {
+        .hero-corpo { grid-template-columns: 1fr; padding-top: 120px; padding-bottom: 64px; }
+        .pedido, .pedido-legenda { justify-self: start; text-align: left; }
+        .passos ol, .garantias ul { grid-template-columns: 1fr; gap: 28px; }
+        .passos li:not(:last-child)::after { display: none; }
+    }
+    @media (max-width: 520px) {
+        .menu-ligacao { display: none; }
+        .descarregar { width: 100%; justify-content: center; }
     }
 </style>
 </head>
 <body>
-<header>
-    <div>
-        <h1>Assistência remota IDDigital</h1>
-        <p>Descarregue e abra o IDDigital Suporte só quando estiver a falar com a nossa equipa. Não fica nada instalado no seu computador.</p>
+
+<header class="hero">
+    <nav class="menu faixa" aria-label="IDDigital">
+        <a class="marca" href="https://iddigital.pt/">
+            <span class="marca-sinal" aria-hidden="true"></span>
+            <strong>IDDigital</strong>
+        </a>
+        <a class="menu-ligacao" href="https://iddigital.pt/">Voltar a iddigital.pt</a>
+    </nav>
+
+    <div class="hero-corpo faixa">
+        <div>
+            <h1>Assistência remota da IDDigital</h1>
+            <p class="hero-texto">Abra o IDDigital Suporte enquanto fala com a nossa equipa. Com a sua autorização, resolvemos o problema diretamente no seu computador.</p>
+            <a class="descarregar" href="iddigital-suporte.exe" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                Descarregar IDDigital Suporte
+            </a>
+            <p class="descarregar-nota">Para Windows 10 e 11. Não instala nada no computador.</p>
+        </div>
+
+        <figure class="pedido-coluna" aria-label="Exemplo do pedido de autorização">
+            <div class="pedido" role="img" aria-label="Janela a pedir autorização para a IDDigital ver o ecrã, com os botões Recusar e Aceitar">
+                <div class="pedido-barra">
+                    <span><span class="marca-sinal" aria-hidden="true"></span>IDDigital Suporte</span>
+                    <span class="pedido-fechar" aria-hidden="true"></span>
+                </div>
+                <div class="pedido-corpo">
+                    <h2>A IDDigital pede acesso ao seu ecrã</h2>
+                    <p>O técnico vai ver o seu ambiente de trabalho e poder usar o rato e o teclado para o ajudar.</p>
+                    <div class="pedido-botoes" aria-hidden="true">
+                        <span>Recusar</span>
+                        <span class="aceitar">Aceitar</span>
+                    </div>
+                </div>
+            </div>
+            <figcaption class="pedido-legenda">Nada acontece sem este pedido ser aceite.</figcaption>
+        </figure>
     </div>
-    <a class="descarregar" href="iddigital-suporte.exe" download>
-        <span>Descarregar IDDigital Suporte<small>Windows 10 e 11</small></span>
-    </a>
 </header>
 
 <main>
-    <section class="passo">
-        <div class="n">1</div>
-        <h2>Descarregue</h2>
-        <p>Clique em “Descarregar IDDigital Suporte” e guarde o ficheiro.</p>
+    <section class="passos faixa" aria-labelledby="t-passos">
+        <h2 id="t-passos">Como funciona</h2>
+        <ol>
+            <li>
+                <h3>Descarregue o programa</h3>
+                <p>Carregue em “Descarregar IDDigital Suporte” e guarde o ficheiro.</p>
+            </li>
+            <li>
+                <h3>Abra o ficheiro</h3>
+                <p>Abra o ficheiro que descarregou. Se o Windows pedir confirmação, escolha executar.</p>
+            </li>
+            <li>
+                <h3>Aceite o pedido</h3>
+                <p>Quando o técnico se ligar, aparece o pedido de autorização. Carregue em Aceitar.</p>
+            </li>
+        </ol>
     </section>
-    <section class="passo">
-        <div class="n">2</div>
-        <h2>Abra o programa</h2>
-        <p>Abra o ficheiro descarregado. Se o Windows perguntar, confirme que quer executar.</p>
+
+    <section class="garantias faixa" aria-labelledby="t-garantias">
+        <h2 id="t-garantias">O controlo é sempre seu</h2>
+        <ul>
+            <li>
+                <strong>Só com autorização</strong>
+                <p>Cada ligação precisa que aceite o pedido no seu ecrã.</p>
+            </li>
+            <li>
+                <strong>Sabe quando estamos ligados</strong>
+                <p>Enquanto a sessão durar, aparece uma indicação visível no seu ecrã.</p>
+            </li>
+            <li>
+                <strong>Termina quando quiser</strong>
+                <p>Basta fechar o IDDigital Suporte. Não fica nada instalado.</p>
+            </li>
+        </ul>
     </section>
-    <section class="passo">
-        <div class="n">3</div>
-        <h2>Aceite a ligação</h2>
-        <p>Quando o técnico se ligar, aparece um pedido no ecrã. Só depois de aceitar é que vemos o seu computador.</p>
-    </section>
-    <p class="nota">A IDDigital nunca acede ao seu computador sem o seu consentimento. Para terminar a assistência, basta fechar o IDDigital Suporte.</p>
 </main>
 
-<footer>IDDigital · iddigital.pt</footer>
+<footer class="rodape faixa">
+    <span>IDDigital</span>
+    <a href="https://iddigital.pt/">iddigital.pt</a>
+</footer>
+
 </body>
 </html>

@@ -84,72 +84,79 @@ $v = $editar ?? ['id' => 0, 'nome' => '', 'nif' => '', 'email' => '', 'telefone'
 
 cabecalho('Clientes', 'clientes');
 ?>
-<section class="cartao">
-    <h1><?= $editar ? 'Editar cliente' : 'Novo cliente' ?></h1>
-    <form method="post" class="grelha-form">
-        <?= csrf_campo() ?>
-        <input type="hidden" name="acao" value="guardar">
-        <input type="hidden" name="id" value="<?= (int) $v['id'] ?>">
-        <label>Nome *<input type="text" name="nome" value="<?= e($v['nome']) ?>" maxlength="200" required></label>
-        <label>NIF<input type="text" name="nif" value="<?= e($v['nif']) ?>" maxlength="20"></label>
-        <label>Email<input type="email" name="email" value="<?= e($v['email']) ?>" maxlength="200"></label>
-        <label>Telefone<input type="text" name="telefone" value="<?= e($v['telefone']) ?>" maxlength="30"></label>
-        <label class="inteiro">Notas<textarea name="notas" rows="2" maxlength="5000"><?= e($v['notas']) ?></textarea></label>
-        <div class="inteiro botoes">
-            <button type="submit" class="botao primario"><?= $editar ? 'Guardar alterações' : 'Criar cliente' ?></button>
-            <?php if ($editar): ?><a class="botao" href="clientes.php">Cancelar</a><?php endif; ?>
-        </div>
-    </form>
-</section>
-
-<section class="cartao">
-    <div class="cartao-topo">
+<header class="pagina-cab">
+    <div>
         <h1>Clientes</h1>
-        <form method="get" class="pesquisa">
-            <input type="search" name="q" value="<?= e($q) ?>" placeholder="Pesquisar nome, NIF, email, telefone">
-            <button type="submit" class="botao">Pesquisar</button>
-        </form>
+        <p class="pagina-sub">Os clientes a quem dás assistência. Também podes criar um cliente novo no momento de ligar.</p>
     </div>
-    <table class="tabela">
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>NIF</th>
-                <th>Email</th>
-                <th>Telefone</th>
-                <th>Sessões</th>
-                <th>Última sessão</th>
-                <th class="acoes">Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php if (!$lista): ?>
-            <tr><td colspan="7" class="vazio">Sem clientes.</td></tr>
-        <?php endif; ?>
-        <?php foreach ($lista as $c): ?>
-            <tr>
-                <td><strong><?= e($c['nome']) ?></strong></td>
-                <td><?= e($c['nif'] ?: '—') ?></td>
-                <td><?= e($c['email'] ?: '—') ?></td>
-                <td><?= e($c['telefone'] ?: '—') ?></td>
-                <td><?= (int) $c['n_sessoes'] ?></td>
-                <td><?= e(fmt_data($c['ultima'])) ?></td>
-                <td class="acoes">
-                    <a class="botao" href="historico.php?cliente=<?= (int) $c['id'] ?>">Histórico</a>
-                    <a class="botao" href="clientes.php?editar=<?= (int) $c['id'] ?>">Editar</a>
-                    <?php if ((int) $c['n_sessoes'] === 0): ?>
-                    <form method="post" class="inline">
-                        <?= csrf_campo() ?>
-                        <input type="hidden" name="acao" value="apagar">
-                        <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
-                        <button type="submit" class="botao perigo" data-confirmar="Apagar este cliente?">Apagar</button>
-                    </form>
-                    <?php endif; ?>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
-</section>
+</header>
+
+<div class="duas-colunas">
+    <section class="bloco bloco-form" aria-labelledby="t-form">
+        <h2 id="t-form"><?= $editar ? 'Editar cliente' : 'Novo cliente' ?></h2>
+        <form method="post" class="form-cliente">
+            <?= csrf_campo() ?>
+            <input type="hidden" name="acao" value="guardar">
+            <input type="hidden" name="id" value="<?= (int) $v['id'] ?>">
+            <label>Nome<input type="text" name="nome" value="<?= e($v['nome']) ?>" maxlength="200" required></label>
+            <label>NIF<input type="text" name="nif" value="<?= e($v['nif']) ?>" maxlength="20" inputmode="numeric"></label>
+            <label>Email<input type="email" name="email" value="<?= e($v['email']) ?>" maxlength="200"></label>
+            <label>Telefone<input type="text" name="telefone" value="<?= e($v['telefone']) ?>" maxlength="30" inputmode="tel"></label>
+            <label>Notas<textarea name="notas" rows="3" maxlength="5000"><?= e($v['notas']) ?></textarea></label>
+            <div class="form-botoes">
+                <button type="submit" class="botao botao-primario"><?= $editar ? 'Guardar alterações' : 'Criar cliente' ?></button>
+                <?php if ($editar): ?><a class="botao botao-discreto" href="clientes.php">Cancelar</a><?php endif; ?>
+            </div>
+        </form>
+    </section>
+
+    <section class="bloco-lista" aria-labelledby="t-lista">
+        <div class="lista-cab">
+            <h2 id="t-lista"><?= count($lista) ?> <?= count($lista) === 1 ? 'cliente' : 'clientes' ?></h2>
+            <form method="get" class="pesquisa" role="search">
+                <input type="search" name="q" value="<?= e($q) ?>" placeholder="Nome, NIF, email ou telefone" aria-label="Pesquisar clientes">
+                <button type="submit" class="botao">Pesquisar</button>
+            </form>
+        </div>
+        <section class="bloco">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Contacto</th>
+                        <th class="dir">Sessões</th>
+                        <th>Última sessão</th>
+                        <th class="acoes"><span class="sr">Ações</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php if (!$lista): ?>
+                    <tr class="linha-estado"><td colspan="5"><div class="estado"><strong><?= $q !== '' ? 'Nenhum cliente encontrado.' : 'Ainda não há clientes.' ?></strong><span><?= $q !== '' ? 'Experimenta outra pesquisa.' : 'Cria o primeiro no formulário ao lado.' ?></span></div></td></tr>
+                <?php endif; ?>
+                <?php foreach ($lista as $c): ?>
+                    <tr<?= $editar && (int) $editar['id'] === (int) $c['id'] ? ' class="selecionada"' : '' ?>>
+                        <td><strong><?= e($c['nome']) ?></strong><?= $c['nif'] ? '<br><small class="suave">NIF ' . e($c['nif']) . '</small>' : '' ?></td>
+                        <td class="suave"><?= e($c['email'] ?: '') ?><?= $c['email'] && $c['telefone'] ? '<br>' : '' ?><?= e($c['telefone'] ?: '') ?><?= !$c['email'] && !$c['telefone'] ? '—' : '' ?></td>
+                        <td class="dir num"><?= (int) $c['n_sessoes'] ?></td>
+                        <td class="num suave nowrap"><?= e(fmt_data($c['ultima'])) ?></td>
+                        <td class="acoes">
+                            <a class="botao botao-pequeno" href="historico.php?cliente=<?= (int) $c['id'] ?>">Histórico</a>
+                            <a class="botao botao-pequeno" href="clientes.php?editar=<?= (int) $c['id'] ?>">Editar</a>
+                            <?php if ((int) $c['n_sessoes'] === 0): ?>
+                            <form method="post" class="inline">
+                                <?= csrf_campo() ?>
+                                <input type="hidden" name="acao" value="apagar">
+                                <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
+                                <button type="submit" class="botao botao-pequeno botao-perigo" data-confirmar="Apagar este cliente?">Apagar</button>
+                            </form>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </section>
+    </section>
+</div>
 <?php
 rodape();

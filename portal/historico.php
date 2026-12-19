@@ -76,61 +76,67 @@ $qsCsv    = http_build_query(array_filter([
 
 cabecalho('Histórico', 'historico');
 ?>
-<section class="cartao">
-    <h1>Histórico de sessões</h1>
-    <form method="get" class="filtros">
-        <label>Cliente
-            <select name="cliente">
-                <option value="0">Todos</option>
-                <?php foreach ($clientes as $c): ?>
-                    <option value="<?= (int) $c['id'] ?>"<?= (int) $c['id'] === $fCliente ? ' selected' : '' ?>><?= e($c['nome']) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </label>
-        <label>De <input type="date" name="de" value="<?= e($fDe) ?>"></label>
-        <label>Até <input type="date" name="ate" value="<?= e($fAte) ?>"></label>
-        <label class="largo">Pesquisa <input type="search" name="q" value="<?= e($fQ) ?>" placeholder="notas, PC ou utilizador"></label>
-        <div class="filtros-botoes">
-            <button type="submit" class="botao primario">Filtrar</button>
-            <a class="botao" href="historico.php">Limpar</a>
-            <a class="botao" href="historico.php?<?= e($qsCsv) ?>">Exportar CSV</a>
-        </div>
-    </form>
-
-    <div class="resumo">
-        <span><strong><?= count($linhas) ?></strong> sessões</span>
-        <span>Tempo total: <strong><?= e(fmt_duracao($total)) ?></strong></span>
-        <?php if (count($linhas) >= 1000): ?><span class="aviso">A mostrar as 1000 mais recentes — o CSV inclui todas.</span><?php endif; ?>
+<header class="pagina-cab">
+    <div>
+        <h1>Histórico</h1>
+        <p class="pagina-sub">Todas as sessões de assistência, das mais recentes para as mais antigas.</p>
     </div>
+    <a class="botao" href="historico.php?<?= e($qsCsv) ?>">Exportar CSV</a>
+</header>
 
+<form method="get" class="filtros">
+    <label>Cliente
+        <select name="cliente">
+            <option value="0">Todos os clientes</option>
+            <?php foreach ($clientes as $c): ?>
+                <option value="<?= (int) $c['id'] ?>"<?= (int) $c['id'] === $fCliente ? ' selected' : '' ?>><?= e($c['nome']) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+    <label>De <input type="date" name="de" value="<?= e($fDe) ?>"></label>
+    <label>Até <input type="date" name="ate" value="<?= e($fAte) ?>"></label>
+    <label>Pesquisar <input type="search" name="q" value="<?= e($fQ) ?>" placeholder="Notas, computador ou utilizador"></label>
+    <div class="filtros-botoes">
+        <button type="submit" class="botao botao-primario">Filtrar</button>
+        <?php if ($fCliente || $fDe || $fAte || $fQ !== ''): ?><a class="botao botao-discreto" href="historico.php">Limpar filtros</a><?php endif; ?>
+    </div>
+</form>
+
+<div class="resumo">
+    <p><strong><?= count($linhas) ?></strong> <?= count($linhas) === 1 ? 'sessão' : 'sessões' ?></p>
+    <p><strong class="num"><?= e(fmt_duracao($total)) ?></strong> de assistência</p>
+    <?php if (count($linhas) >= 1000): ?><p class="resumo-nota">A mostrar as 1000 mais recentes. O CSV inclui todas.</p><?php endif; ?>
+</div>
+
+<section class="bloco">
     <table class="tabela">
         <thead>
             <tr>
                 <th>Início</th>
                 <th>Cliente</th>
-                <th>PC</th>
+                <th>Computador</th>
                 <th>Utilizador</th>
-                <th>Duração</th>
+                <th class="dir">Duração</th>
                 <th class="col-notas">Notas</th>
             </tr>
         </thead>
         <tbody>
         <?php if (!$linhas): ?>
-            <tr><td colspan="6" class="vazio">Sem sessões para estes filtros.</td></tr>
+            <tr class="linha-estado"><td colspan="6"><div class="estado"><strong>Sem sessões para estes filtros.</strong><span>Alarga o intervalo de datas ou limpa a pesquisa.</span></div></td></tr>
         <?php endif; ?>
         <?php foreach ($linhas as $l): ?>
             <tr>
-                <td><?= e(fmt_data($l['inicio'])) ?></td>
-                <td><a href="historico.php?cliente=<?= (int) $l['cliente_id'] ?>"><?= e($l['cliente']) ?></a></td>
+                <td class="num nowrap"><?= e(fmt_data($l['inicio'])) ?></td>
+                <td><a class="ligacao" href="historico.php?cliente=<?= (int) $l['cliente_id'] ?>"><?= e($l['cliente']) ?></a></td>
                 <td><?= e($l['dispositivo']) ?></td>
-                <td><?= e($l['utilizador'] ?: '—') ?></td>
-                <td><?= e(fmt_duracao(duracao_seg($l['inicio'], $l['fim']))) ?><?= $l['fim'] ? '' : ' <span class="etiqueta">em curso</span>' ?></td>
+                <td class="suave"><?= e($l['utilizador'] ?: '—') ?></td>
+                <td class="dir num nowrap"><?= $l['fim'] ? '' : '<span class="em-curso">Em curso</span> ' ?><?= e(fmt_duracao(duracao_seg($l['inicio'], $l['fim']))) ?></td>
                 <td class="notas"><?= nl2br(e($l['notas'])) ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
-    <p class="ajuda">As gravações das sessões estão no MeshCentral (menu do servidor → Gravações).</p>
 </section>
+<p class="nota-rodape">As gravações das sessões estão no MeshCentral, no menu do servidor, em Gravações.</p>
 <?php
 rodape();
