@@ -118,7 +118,7 @@ git -C "$REPO_DIR" -c advice.detachedHead=false checkout --quiet --force "$alvo"
 
 info "A copiar ficheiros para $DESTINO"
 mkdir -p "$DESTINO"
-rsync -a --delete \
+rsync -a --checksum --delete \
     --exclude '/dados/' \
     --exclude '/inc/config.local.php' \
     "$REPO_DIR/portal/" "$DESTINO/"
@@ -146,7 +146,7 @@ chown "$DONO:$DONO" "$DESTINO/dados/versao-remota.txt"
 chmod 600 "$DESTINO/dados/versao-remota.txt"
 
 # Limpar a cache OPcache
-if systemctl is-active --quiet "$PHP_FPM"; then
+if systemctl is-active --quiet "$PHP_FPM" 2>/dev/null; then
     systemctl reload "$PHP_FPM"
 fi
 
