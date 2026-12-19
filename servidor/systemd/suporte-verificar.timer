@@ -1,0 +1,10 @@
+[Unit]
+Description=IDDigital Suporte - verificação diária de atualizações
+
+[Timer]
+OnCalendar=*-*-* 07:17:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

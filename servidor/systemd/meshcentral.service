@@ -1,0 +1,18 @@
+[Unit]
+Description=MeshCentral - IDDigital Suporte
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=meshcentral
+Group=meshcentral
+WorkingDirectory=/opt/meshcentral
+ExecStart=/usr/bin/node /opt/meshcentral/node_modules/meshcentral
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistência remota · IDDigital</title>
+<meta name="description" content="Descarregue o IDDigital Suporte para receber assistência remota da IDDigital.">
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: #1c2430;
+        background: #f3f5f8;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    header {
+        background: linear-gradient(135deg, #0f1c2e 0%, #173a63 100%);
+        color: #fff;
+        padding: 64px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+        flex-wrap: wrap;
+    }
+    header h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.15; }
+    header p { margin: 0; font-size: 18px; color: #c9d4e3; max-width: 680px; }
+    .descarregar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 18px 32px;
+        border-radius: 10px;
+        background: #0a7cff;
+        color: #fff;
+        font-size: 19px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .descarregar:hover { background: #0062cc; }
+    .descarregar small { display: block; font-weight: 400; font-size: 13px; opacity: .85; }
+    main {
+        flex: 1;
+        width: 100%;
+        padding: 48px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        align-items: stretch;
+        align-content: start;
+    }
+    .passo {
+        background: #fff;
+        border: 1px solid #e2e7ee;
+        border-radius: 10px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .passo .n {
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        background: #e6f0ff;
+        color: #0062cc;
+        font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .passo h2 { margin: 0; font-size: 20px; }
+    .passo p { margin: 0; color: #5d6b7e; }
+    .nota {
+        grid-column: 1 / -1;
+        background: #fff8e6;
+        border: 1px solid #f0dca8;
+        border-radius: 10px;
+        padding: 18px 24px;
+        color: #6b4c00;
+    }
+    footer { padding: 20px 48px; color: #5d6b7e; font-size: 14px; text-align: center; }
+    @media (max-width: 900px) {
+        header { padding: 40px 24px; }
+        header h1 { font-size: 30px; }
+        main { grid-template-columns: 1fr; padding: 24px; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Assistência remota IDDigital</h1>
+        <p>Descarregue e abra o IDDigital Suporte só quando estiver a falar com a nossa equipa. Não fica nada instalado no seu computador.</p>
+    </div>
+    <a class="descarregar" href="iddigital-suporte.exe" download>
+        <span>Descarregar IDDigital Suporte<small>Windows 10 e 11</small></span>
+    </a>
+</header>
+
+<main>
+    <section class="passo">
+        <div class="n">1</div>
+        <h2>Descarregue</h2>
+        <p>Clique em “Descarregar IDDigital Suporte” e guarde o ficheiro.</p>
+    </section>
+    <section class="passo">
+        <div class="n">2</div>
+        <h2>Abra o programa</h2>
+        <p>Abra o ficheiro descarregado. Se o Windows perguntar, confirme que quer executar.</p>
+    </section>
+    <section class="passo">
+        <div class="n">3</div>
+        <h2>Aceite a ligação</h2>
+        <p>Quando o técnico se ligar, aparece um pedido no ecrã. Só depois de aceitar é que vemos o seu computador.</p>
+    </section>
+    <p class="nota">A IDDigital nunca acede ao seu computador sem o seu consentimento. Para terminar a assistência, basta fechar o IDDigital Suporte.</p>
+</main>
+
+<footer>IDDigital · iddigital.pt</footer>
+</body>
+</html>
