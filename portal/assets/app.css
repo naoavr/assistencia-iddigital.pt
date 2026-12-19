@@ -472,20 +472,41 @@ tr.em-sessao .ponto::after { border-color: var(--curso); }
     min-height: 100vh;
 }
 .entrar-marca {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 18px;
-    padding: 64px clamp(32px, 7vw, 120px);
+    padding: 64px clamp(32px, 7vw, 120px) clamp(56px, 10vh, 112px);
     background: var(--tinta);
     color: #fff;
+}
+.entrar-fundos { position: absolute; inset: 0; z-index: -1; }
+.entrar-fundos img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+}
+.entrar-fundos img.ativa { opacity: 1; }
+.entrar-fundos::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgba(21, 33, 44, .94) 0%, rgba(21, 33, 44, .72) 45%, rgba(21, 33, 44, .35) 100%);
 }
 .entrar-marca .marca-sinal { width: 48px; height: 48px; border-radius: 12px; }
 .entrar-marca .marca-sinal::before { inset: 13px; border-width: 3px; }
 .entrar-marca .marca-sinal::after { width: 9px; height: 9px; top: 19.5px; left: 19.5px; }
 .entrar-marca p { font-size: 30px; line-height: 1.2; font-weight: 400; }
 .entrar-marca p strong { font-weight: 650; }
-.entrar-marca .entrar-texto { font-size: 16px; color: #94a5b5; max-width: 40ch; }
+.entrar-marca .entrar-texto { font-size: 16px; color: #c8d3dd; max-width: 40ch; }
 
 .entrar-form {
     align-self: center;
@@ -540,7 +561,7 @@ tr.em-sessao .ponto::after { border-color: var(--curso); }
     .lista-cab { flex-direction: column; align-items: stretch; }
     .pesquisa input { width: 100%; }
     .entrar { grid-template-columns: 1fr; }
-    .entrar-marca { padding: 40px 24px; }
+    .entrar-marca { padding: 120px 24px 32px; }
     .entrar-marca p { font-size: 24px; }
     .entrar-form { padding: 40px 0; }
     .navegacao a span { display: none; }
@@ -548,4 +569,5 @@ tr.em-sessao .ponto::after { border-color: var(--curso); }
 
 @media (prefers-reduced-motion: reduce) {
     .ponto::after { animation: none; }
+    .entrar-fundos img { transition: none; }
 }

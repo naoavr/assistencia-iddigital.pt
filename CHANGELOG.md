@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-19
+
+- Página de entrada: imagens de fundo no lado esquerdo, em rotação suave (8 s), com uma camada escura que mantém o texto legível. Sem rotação para quem tem a redução de movimento ativa.
+- Imagens próprias em `assets/entrar-local/`, que as atualizações não apagam.
+
 ## 1.2.0 — 2026-12-19
 
 - Novo design do portal do técnico: navegação lateral, tipografia Instrument Sans (alojada no próprio servidor), estados claros para computadores ligados e em sessão.

@@ -9,7 +9,7 @@
 #   suporte-atualizar --versao vX.Y.Z   Instala uma versão específica (também serve para voltar atrás)
 #
 # Só são instaladas versões publicadas como tag vX.Y.Z — commits soltos no main nunca chegam ao servidor.
-# Nunca são tocados: inc/config.local.php e a pasta dados/ (base de dados e sessões).
+# Nunca são tocados: inc/config.local.php, a pasta dados/ (base de dados e sessões) e assets/entrar-local/ (imagens próprias da página de entrada).
 #
 set -euo pipefail
 
@@ -121,6 +121,7 @@ mkdir -p "$DESTINO"
 rsync -a --checksum --delete \
     --exclude '/dados/' \
     --exclude '/inc/config.local.php' \
+    --exclude '/assets/entrar-local/' \
     "$REPO_DIR/portal/" "$DESTINO/"
 
 mkdir -p "$DESTINO/dados"

@@ -176,6 +176,12 @@ sudo -u suporteportal /usr/bin/node /opt/meshcentral/node_modules/meshcentral/me
 
 Deve devolver JSON (`[]` se ainda não houver PCs).
 
+### Imagens da página de entrada (opcional)
+
+A página de entrada mostra, em rotação, as imagens de `assets/entrar/`. São fotografias do Unsplash, de uso livre (ver `assets/entrar/CREDITOS.txt`).
+
+Para usar imagens tuas, põe-nas em `/var/www/tecnico/assets/entrar-local/` (jpg, png ou webp; cerca de 1600 px de largura). Se essa pasta tiver imagens, são usadas só essas. As atualizações nunca mexem nesta pasta.
+
 ### 8. ⚠️ ALTERA: verificação diária de atualizações
 
 ```bash

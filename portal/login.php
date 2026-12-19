@@ -39,8 +39,26 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 cabecalho('Entrar', '', false);
 ?>
+<?php
+// Imagens próprias em assets/entrar-local/ (não são tocadas pelas atualizações); senão, as de assets/entrar/
+$pastaFundos = 'assets/entrar-local';
+$fundos = glob(__DIR__ . '/' . $pastaFundos . '/*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: [];
+if (!$fundos) {
+    $pastaFundos = 'assets/entrar';
+    $fundos = glob(__DIR__ . '/' . $pastaFundos . '/*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: [];
+}
+sort($fundos);
+$primeiro = $fundos ? random_int(0, count($fundos) - 1) : 0;
+?>
 <div class="entrar">
     <div class="entrar-marca">
+        <?php if ($fundos): ?>
+        <div class="entrar-fundos" aria-hidden="true">
+            <?php foreach ($fundos as $i => $f): ?>
+                <img src="<?= e($pastaFundos) ?>/<?= e(rawurlencode(basename($f))) ?>" alt=""<?= $i === $primeiro ? ' class="ativa"' : ' loading="lazy"' ?>>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
         <span class="marca-sinal" aria-hidden="true"></span>
         <p><strong>IDDigital</strong> Suporte remoto</p>
         <p class="entrar-texto">Portal do técnico: computadores ligados, sessões e histórico de assistência.</p>

@@ -23,6 +23,21 @@
         }
     });
 
+    // Página de entrada: rotação das imagens de fundo
+    var fundos = document.querySelectorAll('.entrar-fundos img');
+    var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (fundos.length > 1 && !semMovimento) {
+        var atual = Array.prototype.findIndex.call(fundos, function (img) { return img.classList.contains('ativa'); });
+        if (atual < 0) { atual = 0; }
+        setInterval(function () {
+            var seguinte = (atual + 1) % fundos.length;
+            fundos[seguinte].loading = 'eager';
+            fundos[atual].classList.remove('ativa');
+            fundos[seguinte].classList.add('ativa');
+            atual = seguinte;
+        }, 8000);
+    }
+
     // Lista "Ligados agora" com atualização automática
     var corpo = document.getElementById('ligados');
     if (!corpo) { return; }
