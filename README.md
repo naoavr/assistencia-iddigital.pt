@@ -229,16 +229,17 @@ suporte-atualizar --versao v1.0.1     # ⚠️ ALTERA
 
 Para repor também a base de dados, usa a cópia de segurança em `/var/backups/iddigital-suporte/`.
 
-### Publicar uma versão nova (no repositório)
+### Publicar uma versão nova
 
-1. Atualiza `VERSAO` em `portal/inc/versao.php` e o `CHANGELOG.md`.
-2. Faz commit e push para o `main`.
-3. Cria a tag e envia-a:
+As releases são publicadas por uma ação do GitHub (`.github/workflows/release.yml`). Para lançar uma versão:
 
-```bash
-git tag -a v1.2.0 -m "v1.2.0"
-git push origin v1.2.0
-```
+1. Muda a versão em `portal/inc/versao.php` (`VERSAO`).
+2. Acrescenta ao `CHANGELOG.md` uma secção `## X.Y.Z — data`. As notas da release saem daí.
+3. Faz push para o `main`.
+
+A ação verifica o código (sintaxe PHP, `bash -n` + shellcheck do atualizador, JSON), cria a tag `vX.Y.Z` e publica a release com o ZIP `iddigital-suporte-vX.Y.Z.zip`. Se a tag já existir, não faz nada. Também se pode correr à mão em **Actions › Release › Run workflow**.
+
+Só as versões com tag contam: commits no `main` sem mudança de versão não são instalados.
 
 ---
 
