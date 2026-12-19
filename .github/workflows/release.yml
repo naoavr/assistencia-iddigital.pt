@@ -1,0 +1,100 @@
+# IDDigital Suporte — publica a release vX.Y.Z quando a versão muda no main
+#
+# A versão vem de VERSAO em portal/inc/versao.php. Se a tag ainda não existir:
+#   1. verifica o código (PHP, bash, JSON)
+#   2. cria a tag anotada vX.Y.Z com as notas da secção "## X.Y.Z" do CHANGELOG.md
+#   3. publica a release com o ZIP iddigital-suporte-vX.Y.Z.zip
+# Os servidores veem a versão nova com o suporte-atualizar (aviso no portal).
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - portal/inc/versao.php
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Ler a versão
+        id: v
+        run: |
+          V=$(grep -oP "^const VERSAO = '\K[0-9]+\.[0-9]+\.[0-9]+" portal/inc/versao.php)
+          [ -n "$V" ] || { echo "::error::VERSAO não encontrada em portal/inc/versao.php"; exit 1; }
+          echo "Versão: $V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$V" >/dev/null; then
+            echo "exists=1" >> "$GITHUB_OUTPUT"
+            echo "A tag v$V já existe — nada a fazer."
+          else
+            echo "exists=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Notas da versão (CHANGELOG.md)
+        if: steps.v.outputs.exists == '0'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          awk -v v="$V" '
+            $0 ~ "^## " v "([^0-9.]|$)" { f=1; next }
+            /^## / && f { exit }
+            f { print }
+          ' CHANGELOG.md | sed '/./,$!d' > notas.md
+          if [ ! -s notas.md ]; then
+            echo "::error::Falta a secção '## $V' no CHANGELOG.md"
+            exit 1
+          fi
+          cat notas.md
+
+      - name: Verificar PHP
+        if: steps.v.outputs.exists == '0'
+        run: |
+          find portal -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Verificar bash
+        if: steps.v.outputs.exists == '0'
+        run: |
+          bash -n scripts/suporte-atualizar.sh
+          shellcheck -S warning scripts/suporte-atualizar.sh
+
+      - name: Verificar JSON
+        if: steps.v.outputs.exists == '0'
+        run: |
+          python3 -m json.tool servidor/meshcentral/config.json > /dev/null
+
+      - name: Criar o ZIP
+        if: steps.v.outputs.exists == '0'
+        run: |
+          T="${{ steps.v.outputs.tag }}"
+          git archive --format=zip --prefix="iddigital-suporte-$T/" -o "iddigital-suporte-$T.zip" HEAD
+          unzip -l "iddigital-suporte-$T.zip" | tail -1
+
+      - name: Criar a tag e publicar a release
+        if: steps.v.outputs.exists == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          T="${{ steps.v.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$T" -F notas.md
+          git push origin "$T"
+          gh release create "$T" "iddigital-suporte-$T.zip" \
+            --title "$T" \
+            --notes-file notas.md \
+            --verify-tag
