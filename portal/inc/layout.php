@@ -38,7 +38,7 @@ function cabecalho(string $titulo, string $ativo = '', bool $nav = true): void
 <aside class="lateral">
     <a class="marca" href="index.php">
         <span class="marca-sinal" aria-hidden="true"></span>
-        <span class="marca-texto"><strong>IDDigital</strong><span>Suporte remoto</span></span>
+        <span class="marca-texto"><span class="marca-nome"><strong>iddigital</strong>.pt</span><span>Suporte remoto</span></span>
     </a>
     <nav class="navegacao" aria-label="Principal">
         <?php foreach ($itens as $chave => [$url, $nome, $ic]): ?>

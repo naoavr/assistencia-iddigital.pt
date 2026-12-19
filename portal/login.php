@@ -60,7 +60,7 @@ $primeiro = $fundos ? random_int(0, count($fundos) - 1) : 0;
         </div>
         <?php endif; ?>
         <span class="marca-sinal" aria-hidden="true"></span>
-        <p><strong>IDDigital</strong> Suporte remoto</p>
+        <p><span class="marca-nome"><strong>iddigital</strong>.pt</span> Suporte remoto</p>
         <p class="entrar-texto">Portal do técnico: computadores ligados, sessões e histórico de assistência.</p>
     </div>
     <form method="post" class="entrar-form">

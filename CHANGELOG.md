@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3 — 2026-12-19
+
+- Marca em minúsculas, "iddigital" a negrito seguido de ".pt" (iddigital.pt), no portal, na página de entrada e na página pública.
+
 ## 1.2.2 — 2026-12-19
 
 - Página de entrada: uma só imagem de fundo, ligada ao tema (equipamento de rede com cabos), sem pessoas.
